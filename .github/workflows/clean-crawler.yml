@@ -3,12 +3,13 @@ name: Check In
 # ✅ 签到续期：运行此 workflow 可重置 7 天计时，保持 "Get Hot News" 正常运行
 # ✅ Renewal: Run this workflow to reset the 7-day timer and keep "Get Hot News" active
 #
-# 📌 操作方法 / How to use:
-#   1. 点击 "Run workflow" 按钮 / Click "Run workflow" button
-#   2. 每 7 天内至少运行一次 / Run at least once every 7 days
+# 🤖 方案B：已添加自动签到 schedule，每 6 天自动运行一次重置计时（WorkBuddy 配置）
 
 on:
   workflow_dispatch:
+  schedule:
+    # 自动签到：每月 1,7,13,19,25,31 号 UTC 2:00（北京 10:00），最大间隔 6 天 < 7 天
+    - cron: "0 2 */6 * *"
 
 jobs:
   del_runs:
